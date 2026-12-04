@@ -55,12 +55,15 @@ public sealed class MainMenuLayout : MonoBehaviour
             (safe.center.y / screen.y - 0.5f) * canvas.height);
         content.localScale = new Vector3(fit, fit, 1f);
         // Modal dimming covers the screen even when the menu composition is letterboxed.
-        var quality = content.Find("Quality Panel") as RectTransform;
+        foreach (string modalName in new[] { "Quality Panel", "ReviewPrompt" })
+        {
+        var quality = content.Find(modalName) as RectTransform;
         if (quality != null && fit > 0f)
         {
             quality.anchorMin = quality.anchorMax = quality.pivot = Vector2.one * .5f;
             quality.sizeDelta = canvas.size / fit;
             quality.anchoredPosition = -content.anchoredPosition / fit;
+        }
         }
     }
 }
