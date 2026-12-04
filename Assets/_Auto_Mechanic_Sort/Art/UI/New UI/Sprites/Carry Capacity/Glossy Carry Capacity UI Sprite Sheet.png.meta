@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -95,7 +95,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Android
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 50
     textureCompression: 1
@@ -108,7 +108,337 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: CapacityPanel
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 235
+        width: 824
+        height: 594
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 85, y: 135, z: 85, w: 145}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93bff843c41090d4e9bba39df0710ad4
+      internalID: -1245632512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityHeader
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 698
+        width: 724
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 90, y: 68, z: 90, w: 68}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e76f3f2c13811d45aa1206f19477fc2
+      internalID: -378120023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityCloseButton
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 735
+        width: 146
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad56180d0893079489da6095f1b89d2b
+      internalID: 2051958613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityCloseIcon
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 640
+        width: 105
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 950ae2b210be8a04ea8d1b883bbc68b0
+      internalID: 1600009825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityCard
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 217
+        width: 428
+        height: 465
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 75, y: 75, z: 75, w: 75}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca7d4a776c82be54aa47ce2b3635ce35
+      internalID: 498325211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityGoldLabel
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 521
+        width: 457
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 45, y: 35, z: 45, w: 35}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d37372780f1de94db957164d3fcc305
+      internalID: -759996570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityBlueLabel
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 418
+        width: 457
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 42, y: 30, z: 42, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa94d85949586f949bb79d11409d22b1
+      internalID: -205912562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityInfoPanel
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 196
+        width: 464
+        height: 218
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 45, z: 50, w: 45}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d079f4d92b06f64eab2b446e1645398
+      internalID: 751567717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityUpgradeButton
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 24
+        width: 566
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 70, y: 50, z: 70, w: 50}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c3a209a190e2164ab637b68000061c1
+      internalID: -908985477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityCashIcon
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 9
+        width: 251
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00420343c7d231341a3e877b2373973a
+      internalID: -1792439621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityAddButton
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 45
+        width: 132
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8694aff5112680c4ca2ee32419a3aa5f
+      internalID: 346347652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityPlusIcon
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 56
+        width: 113
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4e791e2edbf6d4685a2f4a1b8507be
+      internalID: -1027291945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityToolboxIcon
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 10
+        width: 280
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8576f2631d88a7458f600347f89e84b
+      internalID: -411470599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityUpgradeArrows
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 39
+        width: 165
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31c77d5223a69c54c84402376353cf21
+      internalID: -1205531233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CapacityDivider
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 35
+        width: 34
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce4e38e1299f09145883dc22db31ff28
+      internalID: 1270635722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -122,7 +452,22 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CapacityAddButton: 346347652
+      CapacityBlueLabel: -205912562
+      CapacityCard: 498325211
+      CapacityCashIcon: -1792439621
+      CapacityCloseButton: 2051958613
+      CapacityCloseIcon: 1600009825
+      CapacityDivider: 1270635722
+      CapacityGoldLabel: -759996570
+      CapacityHeader: -378120023
+      CapacityInfoPanel: 751567717
+      CapacityPanel: -1245632512
+      CapacityPlusIcon: -1027291945
+      CapacityToolboxIcon: -411470599
+      CapacityUpgradeArrows: -1205531233
+      CapacityUpgradeButton: -908985477
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

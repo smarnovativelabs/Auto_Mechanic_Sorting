@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -108,7 +108,95 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Game UI Icons and Mechanic Avatar_0
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 582
+        width: 306
+        height: 312
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bd6986c37868bc4ab2fffa934e10236
+      internalID: 566791701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Game UI Icons and Mechanic Avatar_1
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 568
+        width: 314
+        height: 335
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c6d65f13f1ba04c97876685015b99b
+      internalID: 248790232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Game UI Icons and Mechanic Avatar_2
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 566
+        width: 272
+        height: 325
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a5e32a29c2df447820af0571d86447
+      internalID: 2142960798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Game UI Icons and Mechanic Avatar_3
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 74
+        width: 407
+        height: 491
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e29a5ead9cf04245a2b3eae2fbf5fa4
+      internalID: -1820847517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -122,7 +210,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Glossy Game UI Icons and Mechanic Avatar_0: 566791701
+      Glossy Game UI Icons and Mechanic Avatar_1: 248790232
+      Glossy Game UI Icons and Mechanic Avatar_2: 2142960798
+      Glossy Game UI Icons and Mechanic Avatar_3: -1820847517
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

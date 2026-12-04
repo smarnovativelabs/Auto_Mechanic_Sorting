@@ -88,7 +88,11 @@ namespace TouchControlsKit
             }
 
             Type evType = typeof( EventSystem );
+#if ENABLE_INPUT_SYSTEM
+            new GameObject( evType.Name, evType, typeof( UnityEngine.InputSystem.UI.InputSystemUIInputModule ) );
+#else
             new GameObject( evType.Name, evType, typeof( StandaloneInputModule ) );
+#endif
         }
 
 

@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "737267524996",
-    "project_id": "food-process-factory-simulator",
-    "storage_bucket": "food-process-factory-simulator.firebasestorage.app"
+    "project_number": "382893709272",
+    "project_id": "auto-machanic",
+    "storage_bucket": "auto-machanic.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:737267524996:android:89a168af8dce63a2e8e9d1",
+        "mobilesdk_app_id": "1:382893709272:android:272d2867f589c7692484ad",
         "android_client_info": {
-          "package_name": "com.peri.food.processing.simulator.game.factory"
+          "package_name": "com.peri.games.auto.mechanic.tidy.up.simulator"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDU4szItUKgtkCRX3Tf4Utd9INIdThn31s"
+          "current_key": "AIzaSyDZcGjr5w_nT_tUyAkm-WVcxzAHwtnCPHo"
         }
       ],
       "services": {

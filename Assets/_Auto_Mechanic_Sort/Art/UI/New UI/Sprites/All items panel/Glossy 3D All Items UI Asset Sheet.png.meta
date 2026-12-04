@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -95,7 +95,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Android
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 50
     textureCompression: 1
@@ -108,7 +108,205 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ChecklistPanel
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 420
+        width: 734
+        height: 590
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 200, y: 165, z: 170, w: 165}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d44b3f0b99ae848859862d26f134b7
+      internalID: 2124572141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChecklistHeader
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 870
+        width: 590
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 75, y: 45, z: 75, w: 45}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e5a38e7d9c5e524caa4444ce42a4f8b
+      internalID: -1322084417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChecklistRow
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 635
+        width: 731
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 230, y: 35, z: 215, w: 35}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c870331fe1af04cab7398a12f7f499
+      internalID: -128808647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChecklistClose
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 868
+        width: 116
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e8a56ae68326f644aced3327648eb3d
+      internalID: 791335757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChecklistSummary
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 754
+        width: 741
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 30, z: 50, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53414674c68cc1d458017f7226090a40
+      internalID: -1475124754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy 3D All Items UI Asset Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 225
+        width: 170
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a776cef4dd0ae754c9e9aa4974d98449
+      internalID: -720217868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy 3D All Items UI Asset Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 222
+        width: 172
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1803597b2f243e04e8623dd8917ea3c2
+      internalID: -2070872000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy 3D All Items UI Asset Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 166
+        width: 138
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d42671e2641e464792e82f0dcd78edd
+      internalID: 267536601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy 3D All Items UI Asset Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 293
+        width: 255
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 45, y: 45, z: 45, w: 45}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1df55f7a5180ea246a8e28fa58b780b9
+      internalID: 1195160051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -122,7 +320,16 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ChecklistClose: 791335757
+      ChecklistHeader: -1322084417
+      ChecklistPanel: 2124572141
+      ChecklistRow: -128808647
+      ChecklistSummary: -1475124754
+      Glossy 3D All Items UI Asset Sheet_0: -720217868
+      Glossy 3D All Items UI Asset Sheet_1: -2070872000
+      Glossy 3D All Items UI Asset Sheet_2: 267536601
+      Glossy 3D All Items UI Asset Sheet_3: 1195160051
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

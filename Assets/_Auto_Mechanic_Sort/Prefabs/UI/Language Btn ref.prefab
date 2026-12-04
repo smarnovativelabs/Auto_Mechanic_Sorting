@@ -67,9 +67,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1699620132, guid: c7fecf26d5715fd43b33ec2eb9accfe5, type: 3}
+  m_Sprite: {fileID: 721354186, guid: ea83c64e6f05e6943a6399a43e2ce4f4, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -189,12 +189,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 577c8ad19e90f3e4fb0e536b15a337f0, type: 3}
-    m_FontSize: 14
+    m_Font: {fileID: 12800000, guid: ac1bccb1fdb6f024cbb0992d901aaa15, type: 3}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 10
-    m_MaxSize: 25
+    m_MinSize: 16
+    m_MaxSize: 24
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -216,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   showTashkeel: 1
   useHinduNumbers: 1
+  ignoreSelectedLanguage: 0
 --- !u!114 &2756108011420950122
 MonoBehaviour:
   m_ObjectHideFlags: 0

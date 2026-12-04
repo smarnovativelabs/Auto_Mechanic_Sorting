@@ -351,9 +351,9 @@ namespace AdsMediation
         {
             isAdsRemoved = true;
             PlayerPrefs.SetInt("RemoveAds", 1);
-            if (admobAds.isInitialized)
+            if (admobAds != null && admobAds.isInitialized)
                 admobAds.DestroyBannerAd();
-            if (maxAds.isInitialized)
+            if (maxAds != null && maxAds.isInitialized)
                 maxAds.HideBanner();
 
             Debug.Log("remove ad purchased");

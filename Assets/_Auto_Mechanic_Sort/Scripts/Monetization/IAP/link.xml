@@ -1,0 +1,8 @@
+<linker>
+  <!-- Lab Sort confirmation watchdog, checked against Auto Mechanic's IAP 5.6. -->
+  <assembly fullname="Unity.Purchasing">
+    <type fullname="UnityEngine.Purchasing.StoreController" preserve="fields" />
+    <type fullname="UnityEngine.Purchasing.PurchaseService" preserve="fields" />
+    <type fullname="UnityEngine.Purchasing.ExtensiblePurchaseService" preserve="fields" />
+  </assembly>
+</linker>

@@ -112,14 +112,22 @@ public class MainMenu : MonoBehaviour
         if (isStartingGame)
             return;
 
+        isStartingGame = true;
         SoundController.instance.OnPlayInteractionSound(uiButtonSound);
-        bool _hasLevel = levels != null && levels.Exists(_level => _level != null && !string.IsNullOrEmpty(_level.SceneName));
-        if (!_hasLevel || levelScreen == null)
+        // GameManager.instance.EnableLoadingScreen(true,"Please Wait...");
+        // SceneManager.LoadScene(1);
+        GameManager.instance.CallFireBase("OnPlay", "Play", 1);
+        //AdsMediation.AdsMediationManager.instance.ShowInterstitial();
+        var adsManager = AdsMediation.AdsMediationManager.instance;
+        if (adsManager != null && adsManager.CanShowInterstitial())
         {
-            StartLevel(null);
-            return;
+            adsManager.InterstitialClosed = LoadGameScene;
+            adsManager.ShowInterstitial();
         }
-        levelScreen.Show(levels, StartLevel);
+        else
+        {
+            LoadGameScene();
+        }
     }
 
     /// <summary>Loads the chosen level (null: the current level of the save).</summary>
@@ -156,15 +164,16 @@ public class MainMenu : MonoBehaviour
     private void LoadGameScene()
     {
         GameManager.instance?.EnableLoadingScreen(true, "Please Wait...");
-        string _scene = GetCurrentLevelScene();
-        if (string.IsNullOrEmpty(_scene))
-        {
-            SceneManager.LoadScene(1);
-        }
-        else
-        {
-            SceneManager.LoadScene(_scene);
-        }
+        SceneManager.LoadScene(1);
+        //string _scene = GetCurrentLevelScene();
+        //if (string.IsNullOrEmpty(_scene) || !Application.CanStreamedLevelBeLoaded(_scene))
+        //{
+        //    SceneManager.LoadScene(1);
+        //}
+        //else
+        //{
+        //    SceneManager.LoadScene(_scene);
+        //}
     }
 
     /// <summary>The scene of the player's current level (GameData.currentLevel, the first level when none matches), empty when no level has a scene.</summary>
