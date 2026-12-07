@@ -7,20 +7,22 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:382893709272:android:272d2867f589c7692484ad",
+        "mobilesdk_app_id": "1:382893709272:ios:c949973b7b39308d2484ad",
         "android_client_info": {
           "package_name": "com.peri.games.auto.mechanic.tidy.up.simulator"
         }
       },
-      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDZcGjr5w_nT_tUyAkm-WVcxzAHwtnCPHo"
+          "current_key": "AIzaSyBxYLmlHCfQATY6UJLsJqZtNH5rS4EgXV0"
         }
       ],
       "services": {
+        "analytics_service": {
+          "status": 0
+        },
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "status": 1
         }
       }
     }
