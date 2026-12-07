@@ -226,11 +226,11 @@ namespace LabSorting.Sorting
             sequence.Append(DOTween.To(()=>0f,t=>
             {
                 float u=t*t*(3-2*t);
-                transform.position=Vector3.Lerp(from,pose.position,u)+Vector3.up*(4*.18f*t*(1-t));
+                transform.position=Vector3.Lerp(from,pose.position,u)+Vector3.up*(4*Mathf.Lerp(.12f,.07f,ThrowFeel.Weight(definition))*t*(1-t));
                 transform.rotation=Quaternion.Slerp(rotation,pose.rotation,u)*Quaternion.Euler(new Vector3(6,25,-8)*Mathf.Sin(t*Mathf.PI));
                 // No oversize pulse: dense real rack slots only have the measured model footprint.
                 transform.localScale=Vector3.Lerp(scale,originalScale,u);
-            },1f,.38f).SetEase(Ease.Linear));
+            },1f,ThrowFeel.PlacementDuration(definition)*(rack&&rack.Count==rack.Capacity?.88f:1f)).SetEase(Ease.Linear));
             motion=sequence.OnComplete(()=>{transform.SetPositionAndRotation(pose.position,pose.rotation);transform.localScale=originalScale;hitbox.enabled=location!=ItemLocation.Hand;arrived?.Invoke();PoseChanged();});
             PoseChanged();
         }
@@ -309,7 +309,7 @@ namespace LabSorting.Sorting
             {
                 pickupProgress=t;
                 if(!presentation){transform.position=magnet?MagnetPosition(socket.position,t):Vector3.Lerp(pickupFrom,socket.position,t);transform.rotation=Quaternion.Slerp(pickupRotation,socket.rotation,t);transform.localScale=Vector3.Lerp(pickupScale,originalScale*CarryScale,t);}
-            },1f,magnet?MagnetFlightDuration:.34f).SetEase(Ease.Linear)).OnUpdate(()=>
+            },1f,magnet?MagnetFlightDuration:ThrowFeel.PickupDuration(definition)).SetEase(Ease.Linear)).OnUpdate(()=>
             {
                 if(magnet&&!presentation&&pickupProgress==0)transform.SetPositionAndRotation(pickupFrom,pickupRotation);
             }).OnComplete(()=>

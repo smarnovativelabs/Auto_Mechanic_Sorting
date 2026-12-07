@@ -7,9 +7,7 @@ namespace LabSorting.Sorting
         public void Reward()
         {
             if(!isActiveAndEnabled)return;
-            #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(HapticsEnabled)UnityEngine.Handheld.Vibrate();
-            #endif
+            Haptic();
         }
     }
 }

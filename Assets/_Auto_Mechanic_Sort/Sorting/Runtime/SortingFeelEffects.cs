@@ -15,7 +15,7 @@ namespace LabSorting.Sorting
             {
                 var item=rack.contents[i];if(!item)continue;
                 rack.CompletionWave(i,out float delay,out float height);
-                item.PlayCompletionFloat(delay,height);floatingItems.Add(item);
+                item.PlayCompletionFloat(rack.batchLimit>1?Mathf.Min(delay,.1f):delay,height);floatingItems.Add(item);
             }
         }
         ParticleSystem sparkles;
@@ -40,6 +40,7 @@ namespace LabSorting.Sorting
         {if(rack&&!awaitingCelebration.Contains(rack))awaitingCelebration.Add(rack);}
         void LateUpdate()
         {
+            TickCompletionHaptic();
             for(int i=awaitingCelebration.Count-1;i>=0;i--)
             {
                 var rack=awaitingCelebration[i];
@@ -51,7 +52,7 @@ namespace LabSorting.Sorting
             }
         }
         void ResetPresentation()
-        {awaitingCelebration.Clear();foreach(var item in floatingItems)if(item)item.StopCompletionFloat();floatingItems.Clear();StopCelebration();if(sparkles)sparkles.Clear(true);}
+        {completionPulseAt=-1;awaitingCelebration.Clear();foreach(var item in floatingItems)if(item)item.StopCompletionFloat();floatingItems.Clear();StopCelebration();if(sparkles)sparkles.Clear(true);}
         void EmitSparkles(Vector3 position,int count)
         {
             if(Time.unscaledTime<nextSparkle)return;nextSparkle=Time.unscaledTime+.07f;

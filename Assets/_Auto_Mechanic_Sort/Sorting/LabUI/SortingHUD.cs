@@ -139,7 +139,7 @@ namespace LabSorting.UI
             if(!autoScroll&&designerSkin)SetupAutoScroll();
             if(autoScroll&&session.player.blocked)autoScroll.Cancel();
             var rack=session.TargetRack;
-            target.text=session.player.blocked?"":rack&&session.Active&&rack.Type==session.Active.definition&&rack.AvailabilityHint.Length>0?rack.AvailabilityHint:session.TargetItem?session.TargetItem.definition.displayName:rack?(rack.Type?rack.Type.displayName:"Empty rack"):session.TossRack?TossText():"";
+            target.text=session.player.blocked?"":rack&&session.Active&&rack.Type==session.Active.definition&&rack.AvailabilityHint.Length>0?rack.AvailabilityHint:session.TargetItem?session.TargetItem.definition.displayName:rack?(rack.BatchesComplete?"Rack complete":rack.Type?rack.Type.displayName:"Empty rack"):session.TossRack?TossText():"";
             target.color=session.TargetItem?SortItem.HoverLabelColor:Color.white;
             if(!session.player.blocked&&rack&&session.Active)
             {
@@ -207,4 +207,5 @@ namespace LabSorting.UI
         }
     }
 }
+
 

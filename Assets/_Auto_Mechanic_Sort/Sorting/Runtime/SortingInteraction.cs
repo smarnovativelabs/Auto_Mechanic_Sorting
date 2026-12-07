@@ -5,7 +5,7 @@ namespace LabSorting.Sorting
     {
         [Header("Target assistance and hold")]
         [Range(.01f,.2f)] public float aimAssistRadius=.09f;
-        public float holdDelay=.42f, holdInterval=.28f;
+        [Min(.15f)] public float holdDelay=.30f, holdInterval=.22f;
         readonly RaycastHit[] aimHits=new RaycastHit[96];
         SortItem pendingTarget;
         float pendingTargetSince;
@@ -57,7 +57,9 @@ namespace LabSorting.Sorting
             return false;
         }
         bool holding,holdPlace;
-        float repeatAt;
+        float repeatAt,repeatDuration;
+        public float HoldProgress=>holding?Mathf.Clamp01(1-(repeatAt-Time.unscaledTime)/Mathf.Max(.01f,repeatDuration)):0;
+        public bool IsHoldingAction(bool place)=>holding&&holdPlace==place;
         ItemDefinition holdType;
         SortRack holdRack;
         bool bufferedTap,bufferedPlace,bufferedRepeat;
@@ -152,7 +154,7 @@ namespace LabSorting.Sorting
             }
             holdPlace=place;holdType=place?(placeType?placeType:Active?Active.definition:null):(TargetItem?TargetItem.definition:null);holdRack=TargetRack;
             bool success=place?PlaceMatching(TargetRack):TryPick(TargetItem);
-            holding=success&&(!place||!batchPlacement);repeatAt=Time.unscaledTime+Mathf.Max(.3f,holdDelay);
+            holding=success&&(!place||!batchPlacement);repeatDuration=Mathf.Max(.3f,holdDelay);repeatAt=Time.unscaledTime+repeatDuration;
         }
         public void EndHold(bool place){if(bufferedTap&&bufferedPlace==place)bufferedRepeat=false;if(holding&&holdPlace==place)CancelHold();}
         public int HoldGeneration {get;private set;}
@@ -166,7 +168,7 @@ namespace LabSorting.Sorting
             bool place=bufferedPlace,repeat=bufferedRepeat;var type=bufferedType;var rack=bufferedRack;bufferedTap=false;
             bool success=place?PlaceMatching(rack):TryPick(bufferedItem);
             BufferedTapState=success?TapBufferState.Completed:TapBufferState.Rejected;
-            holding=success&&repeat&&(!place||!batchPlacement);holdPlace=place;holdType=type;holdRack=rack;repeatAt=Time.unscaledTime+Mathf.Max(.3f,holdDelay);
+            holding=success&&repeat&&(!place||!batchPlacement);holdPlace=place;holdType=type;holdRack=rack;repeatDuration=Mathf.Max(.3f,holdDelay);repeatAt=Time.unscaledTime+repeatDuration;
             bufferedItem=null;bufferedRack=null;bufferedType=null;
         }
         void TickHold()
@@ -180,7 +182,7 @@ namespace LabSorting.Sorting
             bool valid=holdPlace?Active&&!Active.Moving&&Active.definition==holdType&&TargetRack==holdRack&&holdRack&&holdRack.CanAccept(holdType):TargetItem&&!TargetItem.Moving&&TargetItem.definition==holdType&&carried.Count<capacity;
             if(!valid){CancelHold();return;}
             bool success=holdPlace?TryPlace(TargetRack):TryPick(TargetItem);
-            if(!success)CancelHold();else repeatAt=Time.unscaledTime+Mathf.Max(.25f,holdInterval);
+            if(!success)CancelHold();else{repeatDuration=Mathf.Max(.15f,holdInterval);repeatAt=Time.unscaledTime+repeatDuration;}
         }
     }
 }

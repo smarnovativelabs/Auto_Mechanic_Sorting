@@ -17,7 +17,7 @@ namespace LabSorting.UI
         public bool autoShow=true;
         public bool IsOpen {get;private set;}
         bool pending,previousBlocked,previousVisible;
-        bool paused;
+        bool paused; WorkshopComparison comparison;
         void OnApplicationPause(bool value){paused=value;}
         CursorLockMode previousCursor;
         float showAfter,confettiTime; Vector2[] confettiStarts;
@@ -33,7 +33,7 @@ namespace LabSorting.UI
         }
         void Update()
         {
-            if(IsOpen){TickConfetti();if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)ContinueExploring();return;}
+            if(IsOpen){if(comparison&&comparison.IsShowing){if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)comparison.Hide();return;}TickConfetti();if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)ContinueExploring();return;}
             if(!autoShow||!pending||session.player.blocked||Time.unscaledTime<showAfter)return;
             foreach(var item in session.items)if(item.Moving)return;
             var feedback=session.GetComponent<SortingFeedback>();if(feedback&&feedback.isActiveAndEnabled&&feedback.CompletionPending)return;
@@ -44,7 +44,7 @@ namespace LabSorting.UI
             if(IsOpen||paused||session.player.NetworkBlocked||!session.CanReplayCompletedArea)return;
             ShowInternal(true);ConfirmingReplay=true;KillEffects();RefreshSummary();
         }
-        void Show(){ShowInternal(false);}
+        void Show(){ShowInternal(false);if(IsOpen){if(!comparison)comparison=gameObject.AddComponent<WorkshopComparison>();comparison.Show(root.transform,summary.font,session.GetComponent<WorkshopCleanup>());}}
         void ShowInternal(bool manual)
         {
             
@@ -73,7 +73,7 @@ namespace LabSorting.UI
         public void ContinueExploring(){if(!IsOpen||paused||session.player.NetworkBlocked)return;if(ConfirmingReplay){ConfirmingReplay=false;RefreshSummary();return;}session.AcknowledgeCompletion();Close();}
         public void PlayAgain(){if(!IsOpen||paused||session.player.NetworkBlocked)return;if(!ConfirmingReplay){ConfirmingReplay=true;KillEffects();RefreshSummary();return;}if(session.ReplayCompletedArea())Close();else{if(!IsOpen)ShowInternal(true);ConfirmingReplay=true;KillEffects();RefreshSummary();summary.text="Could not save the new run.\nYour completed lab is unchanged.\nPlease try again.";}}
         void Close(){if(!IsOpen)return;IsOpen=false;root.SetActive(false);session.player.SetBlocked(previousBlocked);Cursor.lockState=previousCursor;Cursor.visible=previousVisible;KillEffects();}
-        void KillEffects(){if(card)card.DOKill();if(confetti!=null)foreach(var piece in confetti)if(piece){piece.DOKill();piece.gameObject.SetActive(false);}}
+        void KillEffects(){if(comparison)comparison.Hide();if(card)card.DOKill();if(confetti!=null)foreach(var piece in confetti)if(piece){piece.DOKill();piece.gameObject.SetActive(false);}}
         void ResetPanel(){pending=false;Close();KillEffects();}
     }
 }

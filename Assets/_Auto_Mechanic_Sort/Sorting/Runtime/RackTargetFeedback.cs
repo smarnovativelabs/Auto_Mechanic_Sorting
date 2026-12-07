@@ -41,7 +41,7 @@ namespace LabSorting.Sorting
             if(!material){outline.Release(this,HighlightChannel.Hover);return;}
             outline.SetRequest(this,HighlightChannel.Hover,new HighlightStyle{
                 color=type&&!rack.CanAccept(type)?new Color(1,.16f,.12f):LabSorting.UI.MatchingRackGuide.RackRimColor,
-                widthPixels=4,pulse=pulse,pulseFrequency=1.5f,pulseAmount=.12f,throughWalls=false});
+                widthPixels=type&&rack.CanAccept(type)?3:4,pulse=pulse||(type&&rack.CanAccept(type)),pulseFrequency=1.5f,pulseAmount=.08f,throughWalls=false});
         }
         void OnDisable(){if(outline)outline.Release(this,HighlightChannel.Hover);current=null;pulsing=false;completionUntil=0;preview=null;}
     }

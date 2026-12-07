@@ -28,6 +28,7 @@ namespace LabSorting.Sorting
         {
             if(!isActiveAndEnabled||!rack)return;
             StopCelebration();Celebrations++;
+            rack.ConfirmCompletion();CompletionHaptics();
             FloatRack(rack);
             RackCelebrated?.Invoke(rack);
             completedRackFeedback=rack.GetComponent<RackTargetFeedback>()??rack.gameObject.AddComponent<RackTargetFeedback>();completedRackFeedback.CompletionPulse(rack);

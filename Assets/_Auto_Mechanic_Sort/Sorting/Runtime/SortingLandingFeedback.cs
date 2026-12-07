@@ -30,9 +30,7 @@ namespace LabSorting.Sorting
             item.ImpactFeedbackPlayed=true;ImpactCues++;
             LastLandingClip=LandingClip(item.definition);LastLandingPitch=ThrowFeel.Pitch(item.definition);
             if(SoundEnabled&&LastLandingClip){var voice=landingSources[landingVoice++%landingSources.Length];voice.Stop();voice.pitch=LastLandingPitch;voice.clip=LastLandingClip;voice.volume=volume*ThrowFeel.Gain(item.definition,speed);voice.Play();PlayedSounds++;}
-            #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(HapticsEnabled&&Time.unscaledTime>=nextLanding){nextLanding=Time.unscaledTime+.08f;Handheld.Vibrate();}
-            #endif
+            Haptic(ThrowFeel.Weight(item.definition)>.5f);
         }
     }
 }

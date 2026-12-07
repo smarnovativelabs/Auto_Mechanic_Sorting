@@ -194,15 +194,18 @@ namespace LabSorting.Sorting
             for(int i=0;i<8;i++) result.Encapsulate(rotation*(type.center+new Vector3((i&1)==0?-e.x:e.x,(i&2)==0?-e.y:e.y,(i&4)==0?-e.z:e.z)));
             return result;
         }
+        bool completionConfirmed;
+        public void ConfirmCompletion(){completionConfirmed=true;Refresh();}
         public void Refresh()
         {
+            if(Count<Capacity)completionConfirmed=false;
             if(labelIcon)
             {
                 var sprite=Type?Type.icon:acceptedDefinition?acceptedDefinition.icon:null;
                 labelIcon.sprite=sprite;labelIcon.enabled=sprite;
                 if(sprite){float scale=.28f/Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y);labelIcon.transform.localScale=Vector3.one*scale;}
             }
-            AvailabilityHint=Type?(RemainingSlots==0?"FULL":AlmostFull?RemainingSlots+ (RemainingSlots==1?" SLOT LEFT":" SLOTS LEFT"):""):"";
+            AvailabilityHint=Type?(RemainingSlots==0?(completionConfirmed?"FULL - COMPLETE":"FULL"):AlmostFull?RemainingSlots+ (RemainingSlots==1?" SLOT LEFT":" SLOTS LEFT"):""):"";
             if(!label) return;
             RackLabelDepth.Apply(label);
             if(Application.isPlaying&&!label.GetComponent<RackLabelBackdrop>())label.gameObject.AddComponent<RackLabelBackdrop>();
@@ -210,7 +213,7 @@ namespace LabSorting.Sorting
             if(AvailabilityHint.Length>0)label.text+="  |  "+AvailabilityHint;
             if(!Type&&acceptedDefinition)label.text=acceptedDefinition.displayName+"\n0 / "+CapacityFor(acceptedDefinition);
             
-            if(batchLimit>1&&acceptedDefinition){int cap=CapacityFor(acceptedDefinition);int total=cap*batchLimit;int batch=Mathf.Min(batchLimit,dispatchedItems/Mathf.Max(1,cap)+1);label.text=acceptedDefinition.displayName+"\n"+(BatchesComplete?"COMPLETE":dispatching?"DISPATCHING...":"Batch "+batch+"/"+batchLimit+"  "+Count+"/"+cap)+"\nDispatched "+dispatchedItems+"/"+total+"  |  Remaining "+Mathf.Max(0,total-dispatchedItems);}
+            if(batchLimit>1&&acceptedDefinition){int cap=CapacityFor(acceptedDefinition);int total=cap*batchLimit;int batch=Mathf.Min(batchLimit,dispatchedItems/Mathf.Max(1,cap)+1);label.text=acceptedDefinition.displayName+"\n"+(BatchesComplete?"COMPLETE":dispatching?(completionConfirmed?"FULL - COMPLETE":"FULL"):"Batch "+batch+"/"+batchLimit+"  "+Count+"/"+cap+(RemainingSlots==0?" | FULL":""))+"\nDispatched "+dispatchedItems+"/"+total+"  |  Remaining "+Mathf.Max(0,total-dispatchedItems);}
             languageRevision=0;
         }
         public void SetCompatibleHint(bool value){if(CompatibleHint==value)return;CompatibleHint=value;ApplyIndicator();}

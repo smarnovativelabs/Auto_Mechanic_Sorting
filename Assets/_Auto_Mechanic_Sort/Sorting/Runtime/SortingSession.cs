@@ -46,7 +46,7 @@ namespace LabSorting.Sorting
         public void RefreshSortingColliders(){player.character.SortingColliders.Clear();foreach(var item in items)if(item&&item.hitbox){item.ApplyItemLayer();player.character.SortingColliders.Add(item.hitbox);}int layer=LayerMask.NameToLayer("SortingItem");if(layer>=0)player.character.Motor.CollidableLayers&=~(1<<layer);}
         public bool Initialized {get;private set;}
         public bool LoadedAtStartup {get;private set;}
-        void Start() { foreach(var item in items)if(item)item.ApplyGroundSize(); RebuildTypeIndex();RefreshSortingColliders(); replayLayout=Capture(); bool loaded=persistence&&Load(); LoadedAtStartup=loaded; if(bundleEconomy&&!loaded){cash=150;capacity=10;SearchCredits=5;MagnetCredits=2;} InitializeSaveCache();Initialized=true; Notify(); if(bundleEconomy&&persistence&&!loaded)SaveTransaction(); }
+        void Start() { foreach(var item in items)if(item)item.ApplyGroundSize(); RebuildTypeIndex();RefreshSortingColliders(); (GetComponent<WorkshopCleanup>()??gameObject.AddComponent<WorkshopCleanup>()).Prepare(this); replayLayout=Capture(); bool loaded=persistence&&Load(); LoadedAtStartup=loaded; if(bundleEconomy&&!loaded){cash=150;capacity=10;SearchCredits=5;MagnetCredits=2;} InitializeSaveCache();Initialized=true; Notify(); if(bundleEconomy&&persistence&&!loaded)SaveTransaction(); }
         void Update()
         {
             PollSaveWriter(); TickRackDispatch(Time.unscaledDeltaTime);
@@ -236,7 +236,7 @@ namespace LabSorting.Sorting
         public bool MessageIsError {get;private set;}
         string lastFailure;float nextFailure;
         bool Fail(string reason) { if(reason==lastFailure&&Time.unscaledTime<nextFailure)return false;lastFailure=reason;nextFailure=Time.unscaledTime+.8f;Message=reason;MessageIsError=true; Notify(); Feedback?.Invoke(SortingCue.Reject);return false; }
-        void Commit(string message) { lastFailure=null;nextAction=Time.unscaledTime+.24f; Message=message;MessageIsError=false; saveAt=Time.unscaledTime+.4f; Notify(); }
+        void Commit(string message) { lastFailure=null;nextAction=Time.unscaledTime+.18f; Message=message;MessageIsError=false; saveAt=Time.unscaledTime+.4f; Notify(); }
         void Notify() { Revision++; Changed?.Invoke(); }
         [Serializable] public class Snapshot { public int version=3; public string savedAreaId; public int savedContentVersion; public string completedArea; public int completionCount,completedContentVersion; public bool runCompletionRecorded; public int searchCredits,magnetCredits,slotCredits; public List<string> supplyReceipts; public int layoutRevision; public List<string> completedRacks; public string searchId; public float searchRemaining; public bool completionAcknowledged; public List<string> milestones=new List<string>(); public int cash; public List<string> rewarded=new List<string>(); public int capacity; public Vector3 playerPosition; public Vector2 look; public string active; public List<string> hand=new List<string>(); public List<Entry> items=new List<Entry>(); public bool tutorialRewarded; }
         [Serializable] public class Entry { public string id,rack; public int slot; public ItemLocation location; public Vector3 position; public Quaternion rotation; }

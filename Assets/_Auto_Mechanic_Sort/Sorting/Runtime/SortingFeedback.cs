@@ -16,7 +16,25 @@ namespace LabSorting.Sorting
         public int AcceptedCues {get;private set;}
         public int Landings {get;private set;}
         AudioSource source;
-        float nextFeedback,nextLanding;
+        float nextFeedback,nextLanding,nextHaptic,completionPulseAt=-1;
+        bool completionSecondPulse;
+        void Haptic(bool medium=false)
+        {
+            if(!isActiveAndEnabled||!HapticsEnabled||Time.unscaledTime<nextHaptic)return;
+            nextHaptic=Time.unscaledTime+.075f;
+            if(medium)CandyCoded.HapticFeedback.HapticFeedback.MediumFeedback();
+            else CandyCoded.HapticFeedback.HapticFeedback.LightFeedback();
+        }
+        void CompletionHaptics()
+        {
+            if(!HapticsEnabled)return;
+            completionSecondPulse=false;completionPulseAt=Mathf.Max(Time.unscaledTime,nextHaptic);TickCompletionHaptic();
+        }
+        void TickCompletionHaptic()
+        {
+            if(completionPulseAt<0||Time.unscaledTime<completionPulseAt)return;
+            Haptic(!completionSecondPulse);if(completionSecondPulse)completionPulseAt=-1;else{completionSecondPulse=true;completionPulseAt=Time.unscaledTime+.12f;nextHaptic=completionPulseAt;}
+        }
         public const string SoundKey="LabSorting.Sound",HapticsKey="LabSorting.Haptics";
         void Awake()
         {
@@ -27,7 +45,7 @@ namespace LabSorting.Sorting
         void OnEnable() {DropLandingPool.Impact+=ImpactSound;if(session){session.Backgrounded+=BackgroundFeedback;session.Feedback+=Play;session.ItemLanded+=Landed;session.ItemPlaced+=Placed;session.ItemPlacementArrived+=PlacementArrival;session.ItemPicked+=PickupSparkle;session.RackCompleted+=QueueCelebration;session.VisualsReset+=ResetPresentation;}}
         void OnDisable() {DropLandingPool.Impact-=ImpactSound;if(session){session.Backgrounded-=BackgroundFeedback;session.Feedback-=Play;session.ItemLanded-=Landed;session.ItemPlaced-=Placed;session.ItemPlacementArrived-=PlacementArrival;session.ItemPicked-=PickupSparkle;session.RackCompleted-=QueueCelebration;session.VisualsReset-=ResetPresentation;}if(source) source.Stop();ResetPresentation();StopLandingAudio();}
         public void SetSound(bool value,bool persist=true) {SoundEnabled=value;if(!value){if(source)source.Stop();if(chimeSource)chimeSource.Stop();StopLandingAudio();}if(persist){PlayerPrefs.SetInt(SoundKey,value?1:0);PlayerPrefs.Save();}}
-        public void SetHaptics(bool value,bool persist=true) {HapticsEnabled=value;if(persist){PlayerPrefs.SetInt(HapticsKey,value?1:0);PlayerPrefs.Save();}}
+        public void SetHaptics(bool value,bool persist=true) {HapticsEnabled=value;if(!value)completionPulseAt=-1;if(persist){PlayerPrefs.SetInt(HapticsKey,value?1:0);PlayerPrefs.Save();}}
         public void ToggleSound() {SetSound(!SoundEnabled);}
         void BackgroundFeedback(){ResetPresentation();StopLandingAudio();if(source)source.Stop();}
         public void ToggleHaptics() {SetHaptics(!HapticsEnabled);}
@@ -41,9 +59,8 @@ namespace LabSorting.Sorting
             // Each toss in a streak sounds a little higher.
             float pitch=cue==SortingCue.Throw?.75f:cue==SortingCue.RackComplete?1.2f:cue==SortingCue.Toss?1.05f+.07f*Mathf.Min(session?session.TossStreak-1:0,6):1;
             if(SoundEnabled&&clip&&source) {source.pitch=pitch;source.PlayOneShot(clip,volume*(cue==SortingCue.Throw?.3f:1));PlayedSounds++;}
-            #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(HapticsEnabled) Handheld.Vibrate();
-            #endif
+            if(cue==SortingCue.RackComplete)CompletionHaptics();
+            else Haptic(cue==SortingCue.Place||cue==SortingCue.Toss);
         }
         // Touchdown: a puff of dust sized to the item, and a thud that is deeper for bigger items.
         void Landed(SortItem item,bool tossed)
@@ -57,9 +74,7 @@ namespace LabSorting.Sorting
             if(!tossed){ImpactSound(item,1.5f);return;}
             if(Time.unscaledTime<nextLanding)return;nextLanding=Time.unscaledTime+.05f;
             if(SoundEnabled&&place&&source){source.pitch=1.1f;source.PlayOneShot(place,volume*.45f);PlayedSounds++;}
-            #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-            if(HapticsEnabled&&!tossed) Handheld.Vibrate();
-            #endif
+
         }
     }
 }
