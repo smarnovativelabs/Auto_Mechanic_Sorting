@@ -687747,7 +687747,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: LAB ORGANIZED!
+  m_Text: GARAGE ORGANIZED!
 --- !u!224 &2922872301420328905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -704005,14 +704005,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1169776630, guid: 5a7516a74f6a41e4fa021c42b6f8395f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -704082,8 +704082,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -27, y: 0}
-  m_SizeDelta: {x: -54, y: 60}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 48.9944}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2922872302029050553
 CanvasRenderer:
@@ -705956,7 +705956,7 @@ GameObject:
   - component: {fileID: 2922872302102738714}
   - component: {fileID: 2922872302102738715}
   m_Layer: 0
-  m_Name: LabCompletion
+  m_Name: GarageCompletion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
