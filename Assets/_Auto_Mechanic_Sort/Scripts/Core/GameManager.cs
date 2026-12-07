@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
     public int soundCounter = 0;
     public int musicCounter = 0;
     public int selectedDeliveryMode = 0;
-    public float inGameAdsTimer = 105f;
+    public float inGameAdsTimer = 120f;
     public bool welcomeBackRewardDisplayed;
     /// <summary>
     public int minimumTheftAmount=50;
@@ -59,6 +59,7 @@ public class GameManager : MonoBehaviour
         Debug.Log(Application.persistentDataPath);
         versionText.text = "v " + Application.version.ToString();
         SettingPanel.SetActive(false);
+        ConfigureLanguageDropdown();
         soundCounter = PlayerPrefs.GetInt("Sound", 1);
         soundBtn.sprite = soundBtnSprites[soundCounter];
         musicCounter = PlayerPrefs.GetInt("Music", 1);
@@ -215,6 +216,11 @@ public class GameManager : MonoBehaviour
 
     void SetGameQuality(int _val)
     {
+        if (FindFirstObjectByType<LabSorting.UI.SettingsTutorialPanel>())
+        {
+            LabSorting.Player.LabDeviceQuality.Select((LabSorting.Player.LabQuality)Mathf.Clamp(_val, 1, 3));
+            return;
+        }
         QualitySettings.SetQualityLevel(_val);  // 0 is typically the lowest quality
         Debug.Log("Low quality settings applied.");
         if (GameController.instance != null)
@@ -245,6 +251,7 @@ public class GameManager : MonoBehaviour
 
     void SetLocalizationDropdown()
     {
+        ConfigureLanguageDropdown();
         languageLoadingTxt.SetActive(false);
         availableLanguages.gameObject.SetActive(true);
         List<string> _languages = LocalizationManager.instance.GetLanguagesList();
@@ -262,6 +269,28 @@ public class GameManager : MonoBehaviour
             PlayerDataManager.instance.playerData.initialLocalizationSet = true;
             SetInitialLanguageSelectPanel(_languages);
         }
+    }
+    void ConfigureLanguageDropdown()
+    {
+        if (!availableLanguages || !availableLanguages.itemText) return;
+        var label = availableLanguages.itemText;
+        label.color = new Color(.025f, .075f, .14f, 1f);
+        label.fontSize = 28;
+        label.resizeTextForBestFit = true;
+        label.resizeTextMinSize = 18;
+        label.resizeTextMaxSize = 28;
+        label.alignment = TextAnchor.MiddleLeft;
+        label.horizontalOverflow = HorizontalWrapMode.Wrap;
+        label.verticalOverflow = VerticalWrapMode.Overflow;
+        // Language names come from Dropdown.options, not the selected language's translation table.
+        var localizer = label.GetComponent<LocalizeText>();
+        if (localizer) localizer.enabled = false;
+        var row = label.transform.parent as RectTransform;
+        if (row) row.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 54f);
+        label.rectTransform.offsetMin = new Vector2(42f, 4f);
+        label.rectTransform.offsetMax = new Vector2(-12f, -4f);
+        if (availableLanguages.template)
+            availableLanguages.template.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 270f);
     }
     public void OnLanguageFetchingFailed()
     {

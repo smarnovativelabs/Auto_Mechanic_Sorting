@@ -21,6 +21,11 @@ public sealed class SettingsPanelLayout : MonoBehaviour
         panel.localScale = new Vector3(scale, scale, 1f);
         panel.anchoredPosition = new Vector2((safe.center.x / Screen.width - .5f) * canvas.width,
             (safe.center.y / Screen.height - .5f) * canvas.height);
+        RefreshQualitySelection();
+    }
+
+    private void RefreshQualitySelection()
+    {
         int selected = qualityDropdown != null ? qualityDropdown.value : 1;
         if (qualityHighlight != null)
             qualityHighlight.rectTransform.anchoredPosition = new Vector2((selected - 1) * 166f, 0f);
@@ -32,6 +37,10 @@ public sealed class SettingsPanelLayout : MonoBehaviour
 
     public void SelectQuality(int value)
     {
-        if (qualityDropdown != null) qualityDropdown.value = value;
+        value = Mathf.Clamp(value, 0, 2);
+        if (qualityDropdown != null) qualityDropdown.SetValueWithoutNotify(value);
+        if (Application.isPlaying && GameManager.instance)
+            GameManager.instance.UpdateQualitySettings(value);
+        RefreshQualitySelection();
     }
 }

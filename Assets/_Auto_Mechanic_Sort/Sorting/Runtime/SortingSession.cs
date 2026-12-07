@@ -34,6 +34,7 @@ namespace LabSorting.Sorting
         public int Revision { get; private set; }
         public float reach=3.5f;
         float nextAction, saveAt=-1;
+        float interstitialElapsed;
         public int SortedCount { get { int count=0; foreach(var item in items) if(item.location==ItemLocation.Rack||item.location==ItemLocation.Stored) count++; return count; } }
         public string SavePath => Path.Combine(Application.persistentDataPath,saveName);
         void Awake()
@@ -54,6 +55,7 @@ namespace LabSorting.Sorting
             UpdateRackHints();
             if(saveAt>=0 && Time.unscaledTime>=saveAt) { saveAt=-1; RequestSave(); }
             if(player.blocked) { CancelPendingDrop();CancelHold(); ClearTarget(); return; }
+            TickInterstitial();
             if(player.PickTutorialLocked){CancelHold();CancelPendingDrop();}
             RefreshTarget();RefreshToss();
             var key=Keyboard.current;
@@ -73,6 +75,29 @@ namespace LabSorting.Sorting
             TickPendingDrop();
         }
         void ClearTarget() { if(TargetItem) TargetItem.Highlight(false); if(TargetRack) TargetRack.Preview(null); TargetItem=null;TargetRack=null; SetTossRack(null); }
+        void TickInterstitial()
+        {
+            // Sorting scenes do not use the legacy GameController gameplay timer.
+            var manager = GameManager.instance;
+            var ads = AdsMediation.AdsMediationManager.instance;
+            if (!Initialized || player.PickTutorialLocked || Time.timeScale <= 0f || !manager || !ads)
+                return;
+            if (ads.isAdsRemoved)
+            {
+                interstitialElapsed = 0f;
+                return;
+            }
+
+            float interval = Mathf.Max(1f, manager.inGameAdsTimer);
+            interstitialElapsed = Mathf.Min(interstitialElapsed + Time.deltaTime, interval);
+            // Keep a due ad pending while loading or during the shared SDK cooldown.
+            if (interstitialElapsed < interval || !ads.CanShowInterstitial())
+                return;
+
+            interstitialElapsed = 0f;
+            Debug.Log("[Sorting Ads] Gameplay interval reached; showing interstitial.");
+            ads.ShowInterstitial();
+        }
         bool Ready() => !player.blocked && Time.unscaledTime>=nextAction;
         public void PickTarget() { if(Ready()) TryPick(TargetItem); }
         public bool TryPick(SortItem item,bool magnet=false,float delay=0)

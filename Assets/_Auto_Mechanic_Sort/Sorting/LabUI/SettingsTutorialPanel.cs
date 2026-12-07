@@ -67,6 +67,29 @@ namespace LabSorting.UI
             feedback.SetSound(PlayerPrefs.GetInt(preferencesPrefix+"Sound",1)!=0,false);feedback.SetHaptics(PlayerPrefs.GetInt(preferencesPrefix+"Haptics",1)!=0,false);
             if(soundscape)soundscape.SetMusic(PlayerPrefs.GetInt(preferencesPrefix+"Music",1)!=0);
             sensitivitySlider.SetValueWithoutNotify(session.player.look.SensitivityMultiplier);RefreshSettings();
+            ApplyMenuPreferences(GameManager.instance);
+        }
+        public void ApplyMenuPreferences(GameManager manager)
+        {
+            if (!manager) return;
+            bool sound = manager.soundCounter == 1, music = manager.musicCounter == 1;
+            if (feedback.SoundEnabled != sound) feedback.SetSound(sound, false);
+            if (soundscape && soundscape.MusicEnabled != music) soundscape.SetMusic(music);
+            PlayerPrefs.SetInt(preferencesPrefix + "Sound", sound ? 1 : 0);
+            PlayerPrefs.SetInt(preferencesPrefix + "Music", music ? 1 : 0);
+            // The shared menu's legacy sensitivity defaults to 8; sorting uses a multiplier.
+            if (manager.sensitivitySlider)
+            {
+                float multiplier = Mathf.Clamp(manager.sensitivitySlider.value / 8f, .5f, 2f);
+                if (!Mathf.Approximately(session.player.look.SensitivityMultiplier, multiplier))
+                    ChangeSensitivity(multiplier);
+            }
+            if (manager.avlQualityStngs)
+            {
+                var quality = (LabSorting.Player.LabQuality)(Mathf.Clamp(manager.avlQualityStngs.value, 0, 2) + 1);
+                if (LabSorting.Player.LabDeviceQuality.Choice != quality)
+                    LabSorting.Player.LabDeviceQuality.Select(quality);
+            }
         }
         void Show()
         {

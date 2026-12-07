@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SoundController : MonoBehaviour
 {
@@ -19,6 +20,31 @@ public class SoundController : MonoBehaviour
     private void Awake()
     {
         InstanceCheck();
+    }
+    private void OnEnable()
+    {
+        if (instance == this) SceneManager.activeSceneChanged += OnActiveSceneChanged;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+    }
+
+    private void OnActiveSceneChanged(Scene previous, Scene current)
+    {
+        UpdateMenuMusic();
+    }
+
+    private void UpdateMenuMusic()
+    {
+        if (!bgMusicPlayer) return;
+        // This controller persists into gameplay, which has its own soundtrack.
+        if (isMusicOn && SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            if (!bgMusicPlayer.isPlaying) bgMusicPlayer.Play();
+        }
+        else bgMusicPlayer.Stop();
     }
     void InstanceCheck()
     {
@@ -43,14 +69,7 @@ public class SoundController : MonoBehaviour
     {
         PlayerPrefs.SetInt("Music", _val);
         isMusicOn = _val == 1;
-        if (isMusicOn)
-        {
-            bgMusicPlayer.Play();
-        }
-        else
-        {
-            bgMusicPlayer.Stop();
-        }
+        UpdateMenuMusic();
     }
     public void OnPlayInteractionSound(AudioClip _clip)
     {

@@ -74,6 +74,9 @@ namespace LabSorting.Player
             QualitySettings.lodBias = Mathf.Min(instance.previousLod, Active == LabQuality.Low ? .6f : Active == LabQuality.Medium ? .8f : instance.previousLod);
             var rp = instance.runtime; var original = instance.source;
             if (!rp) return;
+            // A legacy Unity quality-level change can replace the active pipeline override.
+            // Keep the profile we update attached to the renderer.
+            QualitySettings.renderPipeline = rp;
             // No profile raises resolution, AA, shadow distance or light count beyond the authored platform asset.
             rp.renderScale = Mathf.Min(original.renderScale, Active == LabQuality.Low ? .7f : Active == LabQuality.Medium ? .8f : original.renderScale);
             rp.msaaSampleCount = Active == LabQuality.High ? original.msaaSampleCount : 1;

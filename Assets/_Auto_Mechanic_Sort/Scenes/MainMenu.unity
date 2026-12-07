@@ -11511,7 +11511,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1342966998}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a77c07bd099b1faba2b2a638e9b0f49, type: 3}
   m_Name: 
@@ -15885,7 +15885,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.6, y: -9.3}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1135, y: 785}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1224008150
@@ -16848,11 +16848,11 @@ MonoBehaviour:
   availableLanguages: {fileID: 1746758730}
   avlQualityStngs: {fileID: 1268814376}
   soundBtnSprites:
-  - {fileID: 21301008, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
   - {fileID: 21301010, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
+  - {fileID: 21301008, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
   musicBtnSprites:
-  - {fileID: 21301008, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
   - {fileID: 21301010, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
+  - {fileID: 21301008, guid: 8d19e0a77e468814084308470e3cba4a, type: 3}
   initialLnguageBtnImgs:
   - {fileID: 721354186, guid: ea83c64e6f05e6943a6399a43e2ce4f4, type: 3}
   - {fileID: 799008528, guid: ea83c64e6f05e6943a6399a43e2ce4f4, type: 3}
@@ -16874,7 +16874,7 @@ MonoBehaviour:
   soundCounter: 0
   musicCounter: 0
   selectedDeliveryMode: 0
-  inGameAdsTimer: 180
+  inGameAdsTimer: 120
   welcomeBackRewardDisplayed: 0
   minimumTheftAmount: 50
   theftPercent: 5
@@ -23479,9 +23479,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 0.44
+  m_Resource: {fileID: 8300000, guid: 245e3b598f484f26b683cd5991b2270f, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.18
   m_Pitch: 1
   Loop: 1
   Mute: 0

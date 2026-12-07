@@ -27,7 +27,8 @@ namespace LabSorting.UI
         CursorLockMode previousCursor;
         float refreshAt;
         SupplyCommerce Commerce=>FindFirstObjectByType<SupplyCommerce>();
-        public bool IsOpen=>pauseRoot.activeSelf||storeRoot.activeSelf;
+        bool sharedSettingsOpen;
+        public bool IsOpen=>sharedSettingsOpen||pauseRoot.activeSelf||storeRoot.activeSelf;
         void Awake()
         {
             if(!pauseRoot)return;
@@ -54,7 +55,30 @@ namespace LabSorting.UI
             pauseRoot.SetActive(false);storeRoot.SetActive(false);session.player.SetBlocked(previousBlocked);
             Cursor.lockState=previousCursor;Cursor.visible=previousCursorVisible;
         }
-        public void Settings(){Close();settings.OpenSettings();}
+        public void Settings()
+        {
+            var manager = GameManager.instance;
+            if (!manager || !manager.SettingPanel) { Debug.LogWarning("Open gameplay from MainMenu to load the shared Settings panel."); return; }
+            pauseRoot.SetActive(false);
+            sharedSettingsOpen = true;
+            manager.OnPressSettings();
+            StartCoroutine(MenuSettings(manager));
+        }
+        System.Collections.IEnumerator MenuSettings(GameManager manager)
+        {
+            // Keep the pause input lock until the shared modal has closed.
+            while (manager && manager.SettingPanel.activeSelf)
+            {
+                settings.ApplyMenuPreferences(manager);
+                if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                    manager.OnCloseSetting();
+                yield return null;
+            }
+            settings.ApplyMenuPreferences(manager);
+            // Restore the input/cursor state captured before Pause, without reopening it.
+            Close();
+            sharedSettingsOpen = false;
+        }
         public void StoreFromPause(){Close();OpenStore();}
         public void Save(){session.Save();saveStatus.text="Progress saved";}
         public void Purchase(int index)
@@ -66,7 +90,7 @@ namespace LabSorting.UI
         }
         void Update()
         {
-            if(IsOpen&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();
+            if(IsOpen&&!sharedSettingsOpen&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();
             if(storeRoot.activeSelf&&Time.unscaledTime>=refreshAt){refreshAt=Time.unscaledTime+.25f;RefreshStore();}
         }
         void RefreshStore()
