@@ -59,10 +59,14 @@ public class TenjinManager : MonoBehaviour
     }
     public IEnumerator ConnectWithDelay()
     {
-        yield return new WaitForSeconds(3f); // Wait 3 seconds (iOS only)
+        float deadline = Time.realtimeSinceStartup + AutoTrackingAuthorization.TimeoutSeconds;
+        while (AutoTrackingAuthorization.GetAuthorizationTrackingStatus() == AutoTrackingAuthorization.AuthorizationTrackingStatus.NOT_DETERMINED && Time.realtimeSinceStartup < deadline)
+        {
+            AutoTrackingAuthorization.RequestAuthorizationTracking();
+            yield return new WaitForSecondsRealtime(0.1f);
+        }
         TenjinConnect();
     }
-
     private IEnumerator GetAdvertisingId()
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -97,28 +101,9 @@ public class TenjinManager : MonoBehaviour
                 deviceId = SystemInfo.deviceUniqueIdentifier;
             }
         }
-#elif UNITY_IPHONE
-            yield return null;
-            BaseTenjin _instance = Tenjin.getInstance(instance.tenjinKey);
-            deviceId = SystemInfo.deviceUniqueIdentifier;
-            _instance.RequestTrackingAuthorizationWithCompletionHandler((status) =>
-           {
-               switch (status)
-               {
-                   case 0:
-                       break;
-                   case 1:
-                       break;
-                   case 2:
-                       break;
-                   case 3:
-                       deviceId = Device.advertisingIdentifier;
-                       PlayerPrefs.SetString("Device_ID", deviceId);
-                       break;
-                   default:
-                       break;
-               }
-           });
+#elif UNITY_IOS && !UNITY_EDITOR
+        yield return null;
+        deviceId = SystemInfo.deviceUniqueIdentifier;
 #else
         deviceId = SystemInfo.deviceUniqueIdentifier;
         print("Called To Set Device ID");
@@ -153,73 +138,19 @@ public class TenjinManager : MonoBehaviour
     public BaseTenjin TenjinConnect()
     {
         BaseTenjin _instance = Tenjin.getInstance(instance.tenjinKey);
-        bool _canConnect = true;
-#if UNITY_IPHONE
+#if UNITY_IOS && !UNITY_EDITOR
         _instance.RegisterAppForAdNetworkAttribution();
-
-        string _version = UnityEngine.iOS.Device.systemVersion;
-        int _len = _version.IndexOf(".");
-        //   print(_version);
-        string _initial = _len > 0 ? _version.Substring(0, _len) : "14";
-        float iOSVersion = float.Parse(_initial);
-        if (iOSVersion >= 14.0f)
+        if (AutoTrackingAuthorization.GetAuthorizationTrackingStatus() == AutoTrackingAuthorization.AuthorizationTrackingStatus.AUTHORIZED)
         {
-            print("IDFA-"+ Device.advertisingIdentifier);
-            print("Requesting Tenjin");
-            //Tenjin wrapper for requestTrackingAuthorization
-            
-           _instance.RequestTrackingAuthorizationWithCompletionHandler((status) =>
-           {
-               Debug.Log("===> App Tracking Transparency Authorization Status: " + status);
-               switch (status)
-               {
-                   case 0:
-                       Debug.Log("ATTrackingManagerAuthorizationStatusNotDetermined case");
-                       Debug.Log("Not Determined");
-                       Debug.Log("Unknown consent");
-                       break;
-                   case 1:
-                       Debug.Log("ATTrackingManagerAuthorizationStatusRestricted case");
-                       Debug.Log(@"Restricted");
-                       Debug.Log(@"Device has an MDM solution applied");
-                       break;
-                   case 2:
-                       Debug.Log("ATTrackingManagerAuthorizationStatusDenied case");
-                       Debug.Log("Denied");
-                       Debug.Log("Denied consent");
-                       break;
-                   case 3:
-                       Debug.Log("ATTrackingManagerAuthorizationStatusAuthorized case");
-                       Debug.Log("Authorized");
-                       Debug.Log("Granted consent");
-                       print("IDFA-" + Device.advertisingIdentifier);
-                       _canConnect = true;
-
-                       break;
-                   default:
-                       Debug.Log("Unknown");
-                       break;
-               }
-           });
-        }
-        else
-        {
-            print("Directly Called Connect");
-            _instance.Connect();
-
+            deviceId = Device.advertisingIdentifier;
+            PlayerPrefs.SetString("Device_ID", deviceId);
         }
 #elif UNITY_ANDROID
         _instance.SetAppStoreType(AppStoreType.googleplay);
-        // Sends install/open event to Tenjin
-        _canConnect = true;
 #endif
-        if (_canConnect)
-        {
-
-            _instance.Connect();
-            return _instance;
-        }
-        return null;
+        // ATT is requested once by the shared bridge; denied consent still permits a session.
+        _instance.Connect();
+        return _instance;
     }
     public void UpdateTestDevices(string _json)
     {
@@ -452,15 +383,16 @@ public class TenjinManager : MonoBehaviour
         }
         for (int i = 1; i < _texts.Length; i++)
         {
-            string[] _values = _texts[i].Split(",");
+            // The configured sheet exports TSV; also accept existing CSV/cache files.
+            string[] _values = _texts[i].Split(_texts[i].Contains("\t") ? '\t' : ',');
             if (_values.Length < 3)
             {
                 continue;
             }
             PostCallbackRevenueData _callBackData = new PostCallbackRevenueData();
             int.TryParse(_values[0], out _callBackData.callbackVal);
-            double.TryParse(_values[1], out _callBackData.minVal);
-            double.TryParse(_values[2], out _callBackData.maxVal);
+            double.TryParse(_values[1], NumberStyles.Float, CultureInfo.InvariantCulture, out _callBackData.minVal);
+            double.TryParse(_values[2], NumberStyles.Float, CultureInfo.InvariantCulture, out _callBackData.maxVal);
             postCallBackList.Add(_callBackData);
         }
         print("Callback List Updated=====" + postCallBackList.Count);

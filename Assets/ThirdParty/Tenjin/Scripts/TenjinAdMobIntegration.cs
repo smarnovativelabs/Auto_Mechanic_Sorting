@@ -1,22 +1,23 @@
-﻿//
+//
 //  Copyright (c) 2022 Tenjin. All rights reserved.
 //
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TenjinAdMobIntegration
 {
-    // TODO: Potential issue with multiple ad types being subscribed to at once TENJIN-16020
-    private static bool _subscribed_admob = false;
+    // Deduplicate per ad object without retaining destroyed/replaced ads.
+    private static readonly ConditionalWeakTable<object, object> Subscriptions = new ConditionalWeakTable<object, object>();
     public TenjinAdMobIntegration()
     {
     }
     public static void ListenForBannerViewImpressions(object bannerView, string adUnitId, Action<string> callback)
     {
 #if tenjin_admob_enabled
-        if (_subscribed_admob)
+        if (bannerView == null || Subscriptions.TryGetValue(bannerView, out _))
         {
             Debug.Log("Ignoring duplicate admob bannerView subscription");
             return;
@@ -54,13 +55,13 @@ public class TenjinAdMobIntegration
                 }
             }
         };
-        _subscribed_admob = true;
+        Subscriptions.Add(bannerView, new object());
 #endif
     }
     public static void ListenForRewardedAdImpressions(object rewardedAd, string adUnitId, Action<string> callback)
     {
 #if tenjin_admob_enabled
-        if (_subscribed_admob)
+        if (rewardedAd == null || Subscriptions.TryGetValue(rewardedAd, out _))
         {
             Debug.Log("Ignoring duplicate admob rewardedAd subscription");
             return;
@@ -98,13 +99,13 @@ public class TenjinAdMobIntegration
                 }
             }
         };
-        _subscribed_admob = true;
+        Subscriptions.Add(rewardedAd, new object());
 #endif
     }
     public static void ListenForInterstitialAdImpressions(object interstitialAd, string adUnitId, Action<string> callback)
     {
 #if tenjin_admob_enabled
-        if (_subscribed_admob)
+        if (interstitialAd == null || Subscriptions.TryGetValue(interstitialAd, out _))
         {
             Debug.Log("Ignoring duplicate admob interstitialAd subscription");
             return;
@@ -142,14 +143,14 @@ public class TenjinAdMobIntegration
                 }
             }
         };
-        _subscribed_admob = true;
+        Subscriptions.Add(interstitialAd, new object());
 #endif
     }
 
     public static void ListenForRewardedInterstitialAdImpressions(object rewardedInterstitialAd, string adUnitId, Action<string> callback)
     {
 #if tenjin_admob_enabled
-        if (_subscribed_admob)
+        if (rewardedInterstitialAd == null || Subscriptions.TryGetValue(rewardedInterstitialAd, out _))
         {
             Debug.Log("Ignoring duplicate admob rewardedInterstitialAd subscription");
             return;
@@ -187,7 +188,7 @@ public class TenjinAdMobIntegration
                 }
             }
         };
-        _subscribed_admob = true;
+        Subscriptions.Add(rewardedInterstitialAd, new object());
 #endif
     }
 }

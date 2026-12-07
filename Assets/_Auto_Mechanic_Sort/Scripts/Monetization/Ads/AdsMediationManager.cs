@@ -3,11 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using GoogleMobileAds.Ump.Api;
 using JetBrains.Annotations;
-#if UNITY_IOS
- 
-using Unity.Advertisement.IosSupport;
- 
-#endif
 
 
 
@@ -123,14 +118,14 @@ namespace AdsMediation
         {
 #if UNITY_IOS
             // check with iOS to see if the user has accepted or declined tracking
-            var status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+            var status = AutoTrackingAuthorization.GetAuthorizationTrackingStatus();
  
-            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
+            if (status == AutoTrackingAuthorization.AuthorizationTrackingStatus.NOT_DETERMINED)
             {
-                ATTrackingStatusBinding.RequestAuthorizationTracking();
+                AutoTrackingAuthorization.RequestAuthorizationTracking();
                 StartCoroutine(WaitForTransparencyResponse());
             }
-            else if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED)
+            else if (status == AutoTrackingAuthorization.AuthorizationTrackingStatus.AUTHORIZED)
             {
                 hasAttConsent = true;
                 CheckForConsent();
@@ -150,14 +145,16 @@ namespace AdsMediation
         IEnumerator WaitForTransparencyResponse()
         {
 #if UNITY_IOS
-            var status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+            var status = AutoTrackingAuthorization.GetAuthorizationTrackingStatus();
  
-            while (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
+            float deadline = Time.realtimeSinceStartup + AutoTrackingAuthorization.TimeoutSeconds;
+            while (status == AutoTrackingAuthorization.AuthorizationTrackingStatus.NOT_DETERMINED && Time.realtimeSinceStartup < deadline)
             {
-                yield return new WaitForSeconds(0.1f);
-                status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+                AutoTrackingAuthorization.RequestAuthorizationTracking();
+                yield return new WaitForSecondsRealtime(0.1f);
+                status = AutoTrackingAuthorization.GetAuthorizationTrackingStatus();
             }
-            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED)
+            if (status == AutoTrackingAuthorization.AuthorizationTrackingStatus.AUTHORIZED)
             {
                 hasAttConsent = true;
                 CheckForConsent();

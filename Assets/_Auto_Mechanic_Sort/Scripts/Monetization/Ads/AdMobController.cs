@@ -46,6 +46,8 @@ namespace AdsMediation
         {
             if (isInitialized)
                 return;
+            // Revenue subscriptions and callbacks access Unity/Tenjin objects.
+            MobileAds.RaiseAdEventsOnUnityMainThread = true;
             //RequestConfiguration _config = new RequestConfiguration.Builder.SetTagForChildDirectedTreatment(TagForChildDirectedTreatment.Unspecified).build();
             //MobileAds.SetRequestConfiguration(_config);
             // AdColonyAppOptions.SetGDPRRequired(true);
@@ -68,7 +70,6 @@ namespace AdsMediation
                     //    isPersonalizedads = false;
                     //}
 #endif
-            //  MobileAds.RaiseAdEventsOnUnityMainThread = true;   // copy from other script.. by write this. every events we receive from admob will run on unity main thread
             MobileAds.Initialize(HandleInitCompleteAction);
 
         }
@@ -292,7 +293,8 @@ namespace AdsMediation
                     }
 
                     print("Interstitial ad loaded.");
-                    interstitialAd = ad;    // will call this, ShowInterstitialAd()
+                    interstitialAd = ad;
+                    TenjinManager.instance.SubscribeAdmobInterstitialImppression(interstitialAd, adUnitId);
 
                     ad.OnAdFullScreenContentOpened += () => //On Ad Opened Callback
                     {
@@ -335,7 +337,6 @@ namespace AdsMediation
                         print(msg);
                     };
                 });
-            TenjinManager.instance.SubscribeAdmobInterstitialImppression(interstitialAd, adUnitId);
 
         }
         public void ShowInterstitialAd()
@@ -408,7 +409,8 @@ namespace AdsMediation
                     }
 
                     print("Rewarded ad loaded.");
-                    rewardedAd = ad;    // will call this function ShowRewardedAd()
+                    rewardedAd = ad;
+                    TenjinManager.instance.SubscribeAdmobRewardedVideoImpression(rewardedAd, adUnitId);
 
                     // below are all rewarded Ad events
                     rewardedAd.OnAdFullScreenContentOpened += () =>
@@ -449,7 +451,6 @@ namespace AdsMediation
                         print(msg);
                     };
                 });
-            TenjinManager.instance.SubscribeAdmobRewardedVideoImpression(rewardedAd, adUnitId);
 
         }
 
