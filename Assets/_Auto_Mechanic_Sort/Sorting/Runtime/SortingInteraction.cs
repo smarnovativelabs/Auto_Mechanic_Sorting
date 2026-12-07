@@ -17,6 +17,24 @@ namespace LabSorting.Sorting
         {
             // A deliberate screen tap can start the next pickup while the previous item is flying.
             if(player.blocked||player.PickTutorialLocked)return false;
+            // A deliberate rack tap places the held item before crosshair pickup assistance.
+            // Use the same rack silhouette, reach and foreground occlusion as aiming.
+            if(Active)
+            {
+                var ray=player.view.ScreenPointToRay(screen);
+                bool hitSomething=Physics.Raycast(ray,out var hit,reach,~(1<<2),QueryTriggerInteraction.Ignore);
+                var tapped=hitSomething?hit.collider.GetComponentInParent<SortRack>():null;
+                float obstacle=hitSomething?hit.distance:reach,nearest=reach;
+                foreach(var candidate in racks)
+                {
+                    if(!candidate||!candidate.gameObject.activeInHierarchy)continue;
+                    if(RackBounds(candidate).IntersectRay(ray,out float distance)&&distance<=nearest&&distance<=obstacle+.01f)
+                    {tapped=candidate;nearest=distance;}
+                }
+                // Consume a rack tap even if placement is rejected; never pick something
+                // else under the crosshair when the player explicitly tapped a rack.
+                if(tapped)return Ready()&&PlaceMatching(tapped);
+            }
             // An item under the crosshair (outlined, PICK showing) wins a tap anywhere on the camera area.
             // Resolve the aim at the tap, not the target cached by the last frame.
             RefreshTarget();
