@@ -35,6 +35,8 @@ namespace LabSorting.Sorting
         public float reach=3.5f;
         float nextAction, saveAt=-1;
         float interstitialElapsed;
+        float interstitialCountdown = -1f;
+        UnityEngine.UI.Text interstitialNotice;
         public int SortedCount { get { int count=0; foreach(var item in items) if(item.location==ItemLocation.Rack||item.location==ItemLocation.Stored) count++; return count; } }
         public string SavePath => Path.Combine(Application.persistentDataPath,saveName);
         void Awake()
@@ -54,8 +56,8 @@ namespace LabSorting.Sorting
             UpdateSearch();
             UpdateRackHints();
             if(saveAt>=0 && Time.unscaledTime>=saveAt) { saveAt=-1; RequestSave(); }
-            if(player.blocked) { CancelPendingDrop();CancelHold(); ClearTarget(); return; }
             TickInterstitial();
+            if(player.blocked) { CancelPendingDrop();CancelHold(); ClearTarget(); return; }
             if(player.PickTutorialLocked){CancelHold();CancelPendingDrop();}
             RefreshTarget();RefreshToss();
             var key=Keyboard.current;
@@ -80,23 +82,84 @@ namespace LabSorting.Sorting
             // Sorting scenes do not use the legacy GameController gameplay timer.
             var manager = GameManager.instance;
             var ads = AdsMediation.AdsMediationManager.instance;
-            if (!Initialized || player.PickTutorialLocked || Time.timeScale <= 0f || !manager || !ads)
+            if (!Initialized || player.blocked || player.PickTutorialLocked || Time.timeScale <= 0f || !manager || !ads)
+            {
+                CancelInterstitialCountdown();
                 return;
+            }
             if (ads.isAdsRemoved)
             {
                 interstitialElapsed = 0f;
+                CancelInterstitialCountdown();
                 return;
             }
 
             float interval = Mathf.Max(1f, manager.inGameAdsTimer);
-            interstitialElapsed = Mathf.Min(interstitialElapsed + Time.deltaTime, interval);
+            float warningAt = Mathf.Max(0f, interval - 5f);
+            interstitialElapsed = Mathf.Min(interstitialElapsed + Time.deltaTime, warningAt);
             // Keep a due ad pending while loading or during the shared SDK cooldown.
-            if (interstitialElapsed < interval || !ads.CanShowInterstitial())
+            if (interstitialElapsed < warningAt || !ads.CanShowInterstitial())
+            {
+                CancelInterstitialCountdown();
                 return;
+            }
+
+            if (interstitialCountdown < 0f)
+                interstitialCountdown = 5f;
+            else
+                interstitialCountdown -= Time.deltaTime;
+            if (interstitialCountdown > 0f)
+            {
+                ShowInterstitialCountdown(Mathf.CeilToInt(interstitialCountdown));
+                return;
+            }
 
             interstitialElapsed = 0f;
+            CancelInterstitialCountdown();
             Debug.Log("[Sorting Ads] Gameplay interval reached; showing interstitial.");
             ads.ShowInterstitial();
+        }
+        void CancelInterstitialCountdown()
+        {
+            interstitialCountdown = -1f;
+            if (interstitialNotice) interstitialNotice.transform.parent.gameObject.SetActive(false);
+        }
+        void ShowInterstitialCountdown(int seconds)
+        {
+            if (!interstitialNotice)
+            {
+                var overlay = new GameObject("Interstitial Countdown", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler));
+                overlay.transform.SetParent(transform, false);
+                var canvas = overlay.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 30000;
+                var scaler = overlay.GetComponent<UnityEngine.UI.CanvasScaler>();
+                scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1920, 1080);
+                scaler.matchWidthOrHeight = .5f;
+                var panel = new GameObject("Ad Warning", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                panel.transform.SetParent(overlay.transform, false);
+                var rect = (RectTransform)panel.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(.5f, .82f);
+                rect.sizeDelta = new Vector2(600, 100);
+                var background = panel.GetComponent<UnityEngine.UI.Image>();
+                background.color = new Color(.04f, .055f, .075f, .96f);
+                background.raycastTarget = false;
+                var label = new GameObject("Countdown Text", typeof(RectTransform), typeof(UnityEngine.UI.Text));
+                label.transform.SetParent(panel.transform, false);
+                var labelRect = (RectTransform)label.transform;
+                labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
+                labelRect.offsetMin = new Vector2(16, 8); labelRect.offsetMax = new Vector2(-16, -8);
+                interstitialNotice = label.GetComponent<UnityEngine.UI.Text>();
+                interstitialNotice.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                interstitialNotice.fontSize = 48;
+                interstitialNotice.fontStyle = FontStyle.Bold;
+                interstitialNotice.alignment = TextAnchor.MiddleCenter;
+                interstitialNotice.color = new Color(1f, .86f, .25f);
+                interstitialNotice.raycastTarget = false;
+            }
+            interstitialNotice.text = "Showing AD in " + seconds;
+            interstitialNotice.transform.parent.gameObject.SetActive(true);
         }
         bool Ready() => !player.blocked && Time.unscaledTime>=nextAction;
         public void PickTarget() { if(Ready()) TryPick(TargetItem); }
@@ -309,7 +372,7 @@ namespace LabSorting.Sorting
             { try {if(File.Exists(path)&&RestoreLoadedLayout(JsonUtility.FromJson<Snapshot>(File.ReadAllText(path)))) {if(path.EndsWith(".bak",StringComparison.Ordinal)){if(saveWriter==null||writerPath!=SavePath){saveWriter=new DurableSaveWriter(SavePath);writerPath=SavePath;}saveWriter.ProtectBackup();}return true;}} catch(Exception e){Debug.LogWarning("Skipping invalid sorting save: "+e.Message);} }
             return false;
         }
-        void OnDisable() { CancelPendingDrop();CancelHold(); ClearTarget(); FlushSaves(); }
+        void OnDisable() { CancelInterstitialCountdown();CancelPendingDrop();CancelHold(); ClearTarget(); FlushSaves(); }
         void SettleForBackground()
         {
             CancelPendingDrop();CancelHold();ClearTarget();

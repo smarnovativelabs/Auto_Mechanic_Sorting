@@ -66775,8 +66775,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775000}
   - component: {fileID: 224235956}
+  - component: {fileID: 9223372036854775000}
   - component: {fileID: 224235955}
   - component: {fileID: 224235954}
   - component: {fileID: 224235953}
@@ -676164,12 +676164,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.DesignerToasts
   hud: {fileID: 2922872300887195290}
   toast: {fileID: 2922872300763754431}
-  adPrompt: {fileID: 2922872302194604557}
-  adText: {fileID: 2922872301373706578}
+  adPrompt: {fileID: 0}
+  adText: {fileID: 0}
   keepBelow:
   - {fileID: 2922872300440508603}
   - {fileID: 2922872300493919663}
-  - {fileID: 2922872302194604556}
+  - {fileID: 0}
   floor: {fileID: 2922872301796781214}
   gap: 6
   slideDistance: 26
@@ -686738,85 +686738,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!224 &2922872301373706576
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872301373706577}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2922872302194604556}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 485, y: 44}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2922872301373706577
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2922872301373706576}
-  - component: {fileID: 2922872301373706581}
-  - component: {fileID: 2922872301373706578}
-  m_Layer: 0
-  m_Name: Countdown
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2922872301373706578
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872301373706577}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: d010fab192a7eb1499382c0b63cd9867, type: 3}
-    m_FontSize: 25
-    m_FontStyle: 0
-    m_BestFit: 1
-    m_MinSize: 14
-    m_MaxSize: 25
-    m_Alignment: 4
-    m_AlignByGeometry: 1
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text: 
---- !u!222 &2922872301373706581
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872301373706577}
-  m_CullTransparentMesh: 1
 --- !u!1 &2922872301383528490
 GameObject:
   m_ObjectHideFlags: 0
@@ -703271,7 +703192,6 @@ RectTransform:
   - {fileID: 2922872301931719851}
   - {fileID: 2922872300486667136}
   - {fileID: 2922872300763754428}
-  - {fileID: 2922872302194604556}
   - {fileID: 2922872301513206113}
   - {fileID: 2922872301511092167}
   - {fileID: 2922872301620667045}
@@ -707302,96 +707222,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.SupplyBackdropDismiss
   panel: {fileID: 2922872300887195369}
   card: {fileID: 2922872301423990237}
---- !u!114 &2922872302194604545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872302194604557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf38648868d0664186b6ab7c8a5b408, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.DesignerPanelMotion
-  card: {fileID: 2922872302194604556}
---- !u!224 &2922872302194604556
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872302194604557}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2922872301373706576}
-  m_Father: {fileID: 2922872302005388630}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -180}
-  m_SizeDelta: {x: 520, y: 62}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2922872302194604557
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2922872302194604556}
-  - component: {fileID: 2922872302194604558}
-  - component: {fileID: 2922872302194604559}
-  - component: {fileID: 2922872302194604545}
-  m_Layer: 0
-  m_Name: DesignerAdPrompt
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!222 &2922872302194604558
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872302194604557}
-  m_CullTransparentMesh: 1
---- !u!114 &2922872302194604559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922872302194604557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: -1475124754, guid: 68182c545e508b846bf535a6d43ce09f, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.5
 --- !u!224 &2922872302197372384
 RectTransform:
   m_ObjectHideFlags: 0
@@ -715428,6 +715258,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 4.2105265
+--- !u!114 &9223372036854775000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224235951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d86aa34eb0a5ab34c96c51571ef83ffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  previewMaterial: {fileID: 0}
+  previewShader: {fileID: 4800000, guid: d4d1ce123d0d7e541a8cc7ab06da5af8, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -715443,17 +715287,3 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1582270809}
   - {fileID: 224235956}
---- !u!114 &9223372036854775000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 224235951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d86aa34eb0a5ab34c96c51571ef83ffd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  previewMaterial: {fileID: 0}
-  previewShader: {fileID: 4800000, guid: d4d1ce123d0d7e541a8cc7ab06da5af8, type: 3}
