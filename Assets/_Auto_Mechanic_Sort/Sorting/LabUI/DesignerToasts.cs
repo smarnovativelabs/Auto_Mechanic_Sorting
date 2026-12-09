@@ -125,8 +125,16 @@ namespace LabSorting.UI
                 card.anchoredPosition=new Vector2(rest.x,restY+slideDistance*(1-OutBack(show)));
                 card.localScale=Vector3.one*(Mathf.Lerp(.94f,1,show)*(1+.05f*Mathf.Sin(pop*Mathf.PI)));
             }
+            // The ad countdown prompt is optional: scenes without one just skip it.
+            if(!adPrompt)return;
             var commerce=FindFirstObjectByType<SupplyCommerce>();float remaining=commerce?commerce.AdCountdownSeconds:0;
-            adPrompt.SetActive(remaining>0);if(remaining>0){adPrompt.transform.SetAsLastSibling();adText.text=commerce.RewardCountdown?"Preparing video...":"Displaying Ad In:"+" "+Mathf.CeilToInt(remaining)+" "+"Seconds";adText.transform.localScale=Vector3.one*(1+.025f*Mathf.Sin(remaining*Mathf.PI*2));}else adText.transform.localScale=Vector3.one;
+            if(adPrompt.activeSelf!=remaining>0)adPrompt.SetActive(remaining>0);
+            if(remaining>0)
+            {
+                adPrompt.transform.SetAsLastSibling();
+                if(adText){adText.text=commerce.RewardCountdown?"Preparing video...":"Displaying Ad In: "+Mathf.CeilToInt(remaining)+" Seconds";adText.transform.localScale=Vector3.one*(1+.025f*Mathf.Sin(remaining*Mathf.PI*2));}
+            }
+            else if(adText)adText.transform.localScale=Vector3.one;
         }
     }
 }

@@ -292,6 +292,11 @@ public class GameManager : MonoBehaviour
         if (availableLanguages.template)
             availableLanguages.template.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 270f);
     }
+    /// <summary>Retry button of the Connectivity Panel: asks the internet gate to check again right away.</summary>
+    public void OnPressRetryInternet()
+    {
+        if (LaunchInternetGate.Instance) LaunchInternetGate.Instance.Retry();
+    }
     public void OnLanguageFetchingFailed()
     {
         noInternetPanel.SetActive(true);

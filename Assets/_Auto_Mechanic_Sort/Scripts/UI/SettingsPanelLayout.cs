@@ -8,6 +8,8 @@ public sealed class SettingsPanelLayout : MonoBehaviour
     public Dropdown qualityDropdown;
     public Image qualityHighlight;
     public Text[] qualityLabels;
+    [Tooltip("Extra offset applied after centering the panel in the safe area (canvas units).")]
+    public Vector2 positionOffset = new Vector2(0f, -40f);
     private readonly Vector2 referenceSize = new Vector2(1672f, 941f);
 
     private void LateUpdate()
@@ -20,7 +22,7 @@ public sealed class SettingsPanelLayout : MonoBehaviour
         float scale = Mathf.Min(width / referenceSize.x, height / referenceSize.y);
         panel.localScale = new Vector3(scale, scale, 1f);
         panel.anchoredPosition = new Vector2((safe.center.x / Screen.width - .5f) * canvas.width,
-            (safe.center.y / Screen.height - .5f) * canvas.height);
+            (safe.center.y / Screen.height - .5f) * canvas.height) + positionOffset;
         RefreshQualitySelection();
     }
 

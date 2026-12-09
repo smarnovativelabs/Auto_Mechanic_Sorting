@@ -201,7 +201,7 @@ namespace AdsMediation
         }
         void RetryConsentRequest()//by ss
         {
-            if (InternetConnectivity.instance.isInterNetAvailable())
+            if (InternetConnectivity.instance != null ? InternetConnectivity.instance.isInterNetAvailable() : LaunchInternetGate.HasConnection)
             {
                 CheckForConsent();
                 return;

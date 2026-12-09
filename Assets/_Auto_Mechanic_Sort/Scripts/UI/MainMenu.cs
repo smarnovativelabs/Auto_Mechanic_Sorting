@@ -31,9 +31,25 @@ public class MainMenu : MonoBehaviour
         instance = this;
 
     }
-    private void Start()
+    [Tooltip("No Internet panel shown by the launch gate. Empty: GameManager's noInternetPanel is used.")]
+    public GameObject launchInternetPanel;
+
+    private IEnumerator Start()
     {
-        StartCoroutine(GameManager.instance.InitializeGameData());
+        if (!LaunchInternetGate.HasConnection)
+        {
+            if (!launchInternetPanel && GameManager.instance)
+                launchInternetPanel = GameManager.instance.noInternetPanel;
+            if (LaunchInternetGate.Instance)
+                yield return new WaitUntil(() => LaunchInternetGate.HasConnection);
+            else
+            {
+                var gate = new GameObject("Launch Internet Check", typeof(RectTransform)).AddComponent<LaunchInternetGate>();
+                gate.Configure(launchInternetPanel);
+                yield return gate.WaitForConnection();
+            }
+        }
+        yield return GameManager.instance.InitializeGameData();
     }
 
     public void InitializeMenu()
@@ -109,7 +125,7 @@ public class MainMenu : MonoBehaviour
     /// <summary>Play opens the level selection screen, the level is loaded when one is chosen there.</summary>
     public void OnPressPlay()
     {
-        if (isStartingGame)
+        if (isStartingGame || !LaunchInternetGate.HasConnection)
             return;
 
         isStartingGame = true;
